@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fff7ed">
-    <meta name="description" content="Explore financial support services, estimate 30% of a quoted amount, and contact our team directly on Telegram.">
+    <meta name="description" content="Explore Clearpath Financial's debt support, payment guidance, credit services, and payment estimate.">
     <title>Clearpath Financial | Debt Support &amp; Credit Services</title>
     <style>
         :root {
@@ -17,1161 +17,271 @@
             --line: #e8e5de;
             --dark: #171a19;
             --white: #fff;
+            --shadow: 0 18px 48px rgba(23, 25, 24, .08);
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: var(--white);
-            color: var(--ink);
-            font-family: "Segoe UI", Arial, sans-serif;
-            line-height: 1.55;
-        }
-
-        a {
-            color: inherit;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+        body { background: var(--white); color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; }
+        a { color: inherit; }
+        button, input, select { font: inherit; }
         .topbar {
-            align-items: center;
-            background: var(--paper);
-            border-bottom: 1px solid var(--line);
-            display: flex;
-            gap: 32px;
-            justify-content: space-between;
-            min-height: 76px;
-            padding: 12px max(32px, calc((100% - 1240px) / 2));
-        }
-
-        .brand {
-            align-items: center;
-            display: inline-flex;
-            font-size: 1.28rem;
-            font-weight: 800;
-            gap: 10px;
-            letter-spacing: -0.07em;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .brand-mark {
-            align-items: center;
-            background: var(--lime);
-            border-radius: 10px;
-            display: inline-flex;
-            height: 34px;
-            justify-content: center;
-            transform: rotate(-8deg);
-            width: 34px;
-        }
-
-        .brand-mark svg {
-            height: 21px;
-            transform: rotate(8deg);
-            width: 21px;
-        }
-
-        .nav-links {
-            align-items: center;
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a:not(.button) {
-            color: #414541;
-            font-size: 0.94rem;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .button {
-            align-items: center;
-            background: var(--lime);
-            border: 0;
-            border-radius: 8px;
-            color: #1c2716;
-            display: inline-flex;
-            font-size: 0.95rem;
-            font-weight: 750;
-            justify-content: center;
-            min-height: 48px;
-            padding: 0 22px;
-            text-decoration: none;
-            transition: background 160ms ease, transform 160ms ease;
-        }
-
-        .button:hover {
-            background: #a0ef63;
-            transform: translateY(-2px);
-        }
-
-        .button:focus-visible,
-        a:focus-visible {
-            outline: 3px solid #337c0b;
-            outline-offset: 4px;
-        }
-
-        main {
-            margin: 0 auto;
-            max-width: 1240px;
-            padding: 25px 32px 80px;
-        }
-
-        .breadcrumb {
-            color: #767b76;
-            font-size: 0.88rem;
-            margin: 4px 0 26px;
-        }
-
-        .breadcrumb span {
-            color: var(--lime-dark);
-            margin: 0 9px;
-        }
-
-        .hero {
-            align-items: stretch;
-            display: grid;
-            gap: 42px;
-            grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.85fr);
-        }
-
-        .hero-art {
-            background:
-                radial-gradient(ellipse at 75% 15%, rgba(139, 228, 72, 0.11), transparent 30%),
-                linear-gradient(135deg, #202423, #111413 75%);
-            border-radius: 3px;
-            color: var(--white);
-            min-height: 490px;
-            overflow: hidden;
-            padding: clamp(32px, 5vw, 64px);
-            position: relative;
-        }
-
-        .hero-art::before,
-        .hero-art::after {
-            border: 1px solid rgba(255, 255, 255, 0.055);
-            content: "";
-            inset: 0;
-            pointer-events: none;
-            position: absolute;
-        }
-
-        .hero-art::after {
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-            background-size: 68px 68px;
-            mask-image: linear-gradient(90deg, transparent, black);
-        }
-
-        .art-copy {
-            max-width: 390px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-art .eyebrow,
-        .credit-card .eyebrow {
-            color: var(--lime);
-        }
-
-        .eyebrow {
-            color: var(--lime-dark);
-            font-size: 0.83rem;
-            font-weight: 800;
-            letter-spacing: 0.13em;
-            margin-bottom: 17px;
-            text-transform: uppercase;
-        }
-
-        h1 {
-            font-size: clamp(2.4rem, 5vw, 4.2rem);
-            letter-spacing: -0.065em;
-            line-height: 0.99;
-            margin-bottom: 20px;
-        }
-
-        .art-copy > p:last-child {
-            color: #c3c9c4;
-            font-size: 1.02rem;
-            max-width: 340px;
-        }
-
-        .coin-stack {
-            bottom: 42px;
-            height: 205px;
-            position: absolute;
-            right: 12%;
-            transform: rotate(-13deg);
-            width: 220px;
-            z-index: 1;
-        }
-
-        .coin {
-            align-items: center;
-            background: linear-gradient(145deg, #b3f478 0%, #70c931 55%, #3b8c19 100%);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 50%;
-            box-shadow: inset -8px -10px 0 rgba(26, 87, 22, 0.2), 0 22px 40px rgba(0, 0, 0, 0.35);
-            color: #203d15;
-            display: flex;
-            font-size: 3.2rem;
-            font-weight: 800;
-            height: 120px;
-            justify-content: center;
-            position: absolute;
-            right: 15px;
-            top: 0;
-            width: 120px;
-        }
-
-        .coin-back {
-            background: linear-gradient(145deg, #d7d9d3, #797e78);
-            height: 110px;
-            right: 62px;
-            top: 72px;
-            width: 110px;
-        }
-
-        .floating-card {
-            background: #272d2a;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 13px;
-            bottom: 28px;
-            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
-            color: #fff;
-            padding: 13px 17px;
-            position: absolute;
-            right: 0;
-            transform: rotate(8deg);
-        }
-
-        .floating-card small {
-            color: #aab1ab;
-            display: block;
-            font-size: 0.7rem;
-            margin-bottom: 2px;
-        }
-
-        .floating-card strong {
-            font-size: 1.05rem;
-        }
-
-        .spark {
-            color: var(--lime);
-            font-size: 1.3rem;
-            position: absolute;
-        }
-
-        .spark-one {
-            right: 44%;
-            top: 27%;
-        }
-
-        .spark-two {
-            bottom: 31%;
-            right: 10%;
-        }
-
-        .hero-details {
-            align-self: center;
-            padding: 12px 0;
-        }
-
-        .hero-details h2 {
-            font-size: clamp(1.7rem, 3vw, 2.25rem);
-            letter-spacing: -0.05em;
-            line-height: 1.12;
-            margin-bottom: 15px;
-        }
-
-        .hero-details > p {
-            color: var(--muted);
-            font-size: 1rem;
-            margin-bottom: 24px;
-        }
-
-        .benefits {
-            border-top: 1px solid var(--line);
-            list-style: none;
-            margin-bottom: 25px;
-        }
-
-        .benefits li {
-            align-items: flex-start;
-            border-bottom: 1px solid var(--line);
-            display: flex;
-            gap: 12px;
-            padding: 13px 0;
-        }
-
-        .check {
-            align-items: center;
-            border: 1.7px solid #333a35;
-            border-radius: 50%;
-            display: inline-flex;
-            flex: 0 0 21px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            height: 21px;
-            justify-content: center;
-            margin-top: 1px;
-            width: 21px;
-        }
-
-        .hero-details .button {
-            width: 100%;
-        }
-
-        .section-heading {
-            align-items: end;
-            display: flex;
-            gap: 24px;
-            justify-content: space-between;
-            margin: 76px 0 24px;
-        }
-
-        .section-heading .eyebrow {
-            color: var(--lime-dark);
-            margin-bottom: 8px;
-        }
-
-        .section-heading h2 {
-            font-size: clamp(1.8rem, 3vw, 2.5rem);
-            letter-spacing: -0.055em;
-            line-height: 1.1;
-        }
-
-        .section-heading > p {
-            color: var(--muted);
-            max-width: 370px;
-        }
-
-        .services-grid {
-            display: grid;
-            gap: 15px;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-
-        .service-card {
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            min-height: 170px;
-            padding: 21px;
-            transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-        }
-
-        .service-card:hover {
-            border-color: #b6e796;
-            box-shadow: 0 12px 30px rgba(22, 38, 17, 0.07);
-            transform: translateY(-3px);
-        }
-
-        .service-icon {
-            align-items: center;
-            background: #eff8e9;
-            border-radius: 9px;
-            color: #417d20;
-            display: flex;
-            font-size: 1.1rem;
-            font-weight: 800;
-            height: 38px;
-            justify-content: center;
-            margin-bottom: 18px;
-            width: 38px;
-        }
-
-        .service-card h3 {
-            font-size: 1.03rem;
-            letter-spacing: -0.02em;
-            margin-bottom: 5px;
-        }
-
-        .service-card p {
-            color: var(--muted);
-            font-size: 0.88rem;
-        }
-
-        .service-contact {
-            align-items: center;
-            color: #387719;
-            display: inline-flex;
-            font-size: 0.82rem;
-            font-weight: 750;
-            gap: 7px;
-            margin-top: 15px;
-            text-decoration: none;
-        }
-
-        .service-contact:hover {
-            color: #24510f;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        .service-contact svg {
-            flex: 0 0 17px;
-            height: 17px;
-            width: 17px;
-        }
-
-        .support-grid {
-            display: grid;
-            gap: 18px;
-            grid-template-columns: 1fr 1fr;
-            margin-top: 18px;
-        }
-
-        .support-card {
-            border-radius: 12px;
-            padding: 30px;
-        }
-
-        .support-card h2 {
-            font-size: 1.5rem;
-            letter-spacing: -0.04em;
-            margin-bottom: 9px;
-        }
-
-        .support-card p {
-            margin-bottom: 18px;
-        }
-
-        .ach-card {
-            background: var(--paper);
-        }
-
-        .credit-card {
-            background: var(--dark);
-            color: var(--white);
-        }
-
-        .credit-card p {
-            color: #c3c9c4;
-        }
-
-        .credit-card .eyebrow {
-            margin-bottom: 9px;
-        }
-
-        .text-link {
-            font-weight: 750;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 4px;
-        }
-
-        .credit-card .text-link {
-            color: var(--lime);
-        }
-
-        .disclaimer {
-            color: #737973;
-            font-size: 0.8rem;
-            margin-top: 18px;
-        }
-
-        .pricing-card {
-            background: #f7f9f4;
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            display: grid;
-            gap: 32px;
-            grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
-            padding: clamp(24px, 4vw, 42px);
-        }
-
-        .pricing-intro h2 {
-            font-size: clamp(1.8rem, 3vw, 2.45rem);
-            letter-spacing: -0.055em;
-            line-height: 1.08;
-            margin-bottom: 12px;
-        }
-
-        .pricing-intro > p:not(.eyebrow) {
-            color: var(--muted);
-            margin-bottom: 20px;
-        }
-
-        .pricing-example {
-            background: #eff8e9;
-            border-left: 3px solid var(--lime-dark);
-            border-radius: 0 8px 8px 0;
-            margin-top: 20px;
-            padding: 14px 16px;
-        }
-
-        .pricing-example strong {
-            display: block;
-            font-size: 1rem;
-        }
-
-        .pricing-example span {
-            color: var(--muted);
-            font-size: 0.84rem;
-        }
-
-        .calculator {
-            align-self: center;
-            background: var(--white);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: 24px;
-        }
-
-        .calculator h3 {
-            font-size: 1.2rem;
-            letter-spacing: -0.03em;
-            margin-bottom: 17px;
-        }
-
-        .calculator label {
-            display: block;
-            font-size: 0.88rem;
-            font-weight: 700;
-            margin: 0 0 7px;
-        }
-
-        .calculator select,
-        .calculator input {
-            background: var(--white);
-            border: 1px solid #cfd4ce;
-            border-radius: 7px;
-            color: var(--ink);
-            font: inherit;
-            min-height: 47px;
-            padding: 9px 12px;
-            width: 100%;
-        }
-
-        .calculator select {
-            margin-bottom: 16px;
-        }
-
-        .calculator input:focus,
-        .calculator select:focus {
-            border-color: var(--lime-dark);
-            outline: 3px solid rgba(139, 228, 72, 0.3);
-        }
-
-        .estimate {
-            background: #eff8e9;
-            border-radius: 8px;
-            margin-top: 17px;
-            min-height: 106px;
-            padding: 15px;
-        }
-
-        .estimate-label {
-            color: #43503d;
-            font-size: 0.83rem;
-            font-weight: 700;
-        }
-
-        .estimate-total {
-            display: block;
-            font-size: 1.8rem;
-            letter-spacing: -0.04em;
-            line-height: 1.2;
-            margin: 3px 0;
-        }
-
-        .estimate-breakdown {
-            color: #596454;
-            font-size: 0.83rem;
-        }
-
-        .calculator-note {
-            color: var(--muted);
-            font-size: 0.78rem;
-            margin-top: 12px;
-        }
-
-        .calculator-note strong {
-            color: var(--ink);
-        }
-
-        .official-resources {
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 0.82rem;
-            margin-top: 26px;
-            padding-top: 18px;
-            text-align: center;
-        }
-
-        .official-resources p + p {
-            margin-top: 7px;
-        }
-
-        .official-resources a {
-            color: #387719;
-            font-weight: 700;
-            text-underline-offset: 3px;
-        }
-
-        .contact-card {
-            background: var(--paper);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            display: grid;
-            gap: 30px;
-            grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
-            padding: clamp(24px, 4vw, 42px);
-        }
-
-        .contact-intro h2 {
-            font-size: clamp(1.8rem, 3vw, 2.45rem);
-            letter-spacing: -0.055em;
-            line-height: 1.08;
-            margin-bottom: 12px;
-        }
-
-        .contact-intro > p:not(.eyebrow) {
-            color: var(--muted);
-        }
-
-        .contact-points {
-            color: var(--muted);
-            font-size: 0.88rem;
-            margin: 18px 0 0 20px;
-        }
-
-        .contact-points li {
-            margin-top: 8px;
-            padding-left: 3px;
-        }
-
-        .contact-points strong {
-            color: var(--ink);
-        }
-
-        .contact-panel {
-            align-self: center;
-            background: var(--white);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: 24px;
-        }
-
-        .contact-panel h3 {
-            font-size: 1.2rem;
-            letter-spacing: -0.03em;
-            margin-bottom: 15px;
-        }
-
-        .contact-panel label {
-            display: block;
-            font-size: 0.88rem;
-            font-weight: 700;
-            margin: 0 0 7px;
-        }
-
-        .contact-panel select {
-            background: var(--white);
-            border: 1px solid #cfd4ce;
-            border-radius: 7px;
-            color: var(--ink);
-            font: inherit;
-            min-height: 48px;
-            margin-bottom: 14px;
-            padding: 9px 12px;
-            width: 100%;
-        }
-
-        .contact-panel select:focus {
-            border-color: var(--lime-dark);
-            outline: 3px solid rgba(139, 228, 72, 0.3);
-        }
-
-        .contact-panel .button {
-            width: 100%;
-        }
-
-        .contact-note {
-            color: var(--muted);
-            font-size: 0.78rem;
-            margin-top: 12px;
-        }
-
-        .calculator .service-contact {
-            margin-top: 14px;
-        }
-
-        footer {
-            border-top: 1px solid var(--line);
-            color: #777d77;
-            font-size: 0.86rem;
-            margin-top: 70px;
-            padding-top: 22px;
-            text-align: center;
-        }
-
-        @media (max-width: 900px) {
-            .hero {
-                gap: 28px;
-                grid-template-columns: minmax(0, 1.2fr) minmax(270px, 0.8fr);
-            }
-
-            .hero-art {
-                min-height: 450px;
-            }
-
-            .coin-stack {
-                right: 4%;
-                transform: scale(0.82) rotate(-13deg);
-                transform-origin: bottom right;
-            }
-
-            .services-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
+            align-items: center; animation: header-arrive .7s ease both; background: rgba(255, 247, 237, .95);
+            border-bottom: 1px solid var(--line); display: flex; gap: 30px; justify-content: space-between;
+            min-height: 76px; padding: 12px max(24px, calc((100% - 1240px) / 2));
+            position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); overflow: hidden;
+        }
+        .topbar::before { animation: header-glow 7s linear infinite; background: linear-gradient(90deg, transparent, rgba(139,228,72,.72), transparent); content: ""; height: 2px; left: -40%; position: absolute; top: 0; width: 40%; }
+        .brand { align-items: center; display: inline-flex; font-size: 1.23rem; font-weight: 850; gap: 10px; letter-spacing: -.07em; text-decoration: none; white-space: nowrap; }
+        .brand-mark { align-items: center; animation: mark-float 4s ease-in-out infinite; background: var(--lime); border-radius: 10px; display: inline-flex; height: 35px; justify-content: center; transform: rotate(-8deg); width: 35px; }
+        .brand-mark svg { height: 21px; transform: rotate(8deg); width: 21px; }
+        .nav-links { align-items: center; display: flex; gap: clamp(14px, 2.4vw, 30px); }
+        .nav-links a:not(.button) { color: #414541; font-size: .92rem; font-weight: 650; text-decoration: none; transition: color .18s ease; }
+        .nav-links a:not(.button):hover { color: var(--lime-dark); }
+        .button { align-items: center; background: var(--lime); border: 0; border-radius: 8px; color: #1c2716; display: inline-flex; font-size: .95rem; font-weight: 750; justify-content: center; min-height: 47px; padding: 0 21px; text-decoration: none; transition: background .18s ease, transform .18s ease, box-shadow .18s ease; }
+        .button:hover { background: #a0ef63; box-shadow: 0 8px 20px rgba(56,119,25,.15); transform: translateY(-2px); }
+        :focus-visible { outline: 3px solid #337c0b; outline-offset: 4px; }
+        main { margin: 0 auto; max-width: 1240px; padding: 34px 32px 76px; }
+        .eyebrow { color: var(--lime-dark); font-size: .78rem; font-weight: 800; letter-spacing: .14em; margin-bottom: 13px; text-transform: uppercase; }
+        .home-hero { background: radial-gradient(ellipse at 82% 18%, rgba(139,228,72,.15), transparent 30%), linear-gradient(125deg,#202423,#111413 75%); border-radius: 16px; color: var(--white); min-height: 420px; overflow: hidden; padding: clamp(32px, 7vw, 78px); position: relative; }
+        .home-hero::after { background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size: 58px 58px; content: ""; inset: 0; mask-image: linear-gradient(90deg,transparent,black); pointer-events: none; position: absolute; }
+        .hero-copy { max-width: 670px; position: relative; z-index: 1; }
+        .home-hero .eyebrow { color: var(--lime); }
+        h1 { font-size: clamp(2.7rem, 6vw, 5rem); letter-spacing: -.065em; line-height: .99; margin-bottom: 21px; max-width: 700px; }
+        .hero-copy > p:not(.eyebrow) { color: #c3c9c4; font-size: clamp(1rem, 1.7vw, 1.15rem); max-width: 570px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 27px; }
+        .button-secondary { align-items: center; border: 1px solid rgba(255,255,255,.34); border-radius: 8px; color: var(--white); display: inline-flex; font-weight: 700; min-height: 47px; padding: 0 20px; text-decoration: none; transition: background .18s ease; }
+        .button-secondary:hover { background: rgba(255,255,255,.1); }
+        .hero-orbit { border: 1px solid rgba(139,228,72,.45); border-radius: 50%; height: 250px; position: absolute; right: 7%; top: 22%; transform: rotate(-24deg); width: 250px; }
+        .hero-orbit::before, .hero-orbit::after { background: var(--lime); border-radius: 50%; content: ""; height: 15px; position: absolute; width: 15px; }
+        .hero-orbit::before { left: 16px; top: 45px; }
+        .hero-orbit::after { background: #fff; bottom: 30px; right: 22px; height: 9px; width: 9px; }
+        .hero-orbit span { align-items: center; animation: orbit-float 4s ease-in-out infinite; background: linear-gradient(145deg,#b3f478,#55b625); border: 1px solid rgba(255,255,255,.4); border-radius: 50%; box-shadow: 0 20px 50px rgba(0,0,0,.3); color: #203d15; display: flex; font-size: 3rem; font-weight: 800; height: 118px; justify-content: center; left: 65px; position: absolute; top: 65px; width: 118px; }
+        .section-heading { align-items: end; display: flex; gap: 24px; justify-content: space-between; margin: 76px 0 24px; }
+        .section-heading .eyebrow { margin-bottom: 7px; }
+        .section-heading h2 { font-size: clamp(1.8rem, 3vw, 2.55rem); letter-spacing: -.055em; line-height: 1.1; }
+        .section-heading > p { color: var(--muted); max-width: 430px; }
+        .service-tabs { background: #f7f9f4; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+        .tab-list { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; scrollbar-color: #b4cba5 transparent; scrollbar-width: thin; }
+        .tab-button { background: var(--white); border: 1px solid var(--line); border-radius: 8px; color: #414541; cursor: pointer; flex: 0 0 auto; font-size: .88rem; font-weight: 700; min-height: 43px; padding: 0 15px; transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease; }
+        .tab-button:hover { border-color: #b6e796; transform: translateY(-1px); }
+        .tab-button[aria-selected="true"] { background: var(--dark); border-color: var(--dark); color: var(--white); }
+        .service-panel { background: var(--white); border: 1px solid var(--line); border-radius: 10px; min-height: 250px; padding: clamp(24px, 4vw, 42px); }
+        .service-panel[hidden] { display: none; }
+        .panel-topline { align-items: flex-start; display: flex; gap: 20px; justify-content: space-between; }
+        .service-icon { align-items: center; background: #eff8e9; border-radius: 12px; color: #417d20; display: flex; flex: 0 0 52px; font-size: 1.3rem; font-weight: 800; height: 52px; justify-content: center; }
+        .service-panel h3 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); letter-spacing: -.04em; margin: 4px 0 9px; }
+        .service-panel p { color: var(--muted); max-width: 700px; }
+        .service-panel .service-caveat { font-size: .85rem; margin-top: 12px; }
+        .service-panel .button { margin-top: 22px; }
+        .pricing-card, .contact-card { border: 1px solid var(--line); border-radius: 14px; display: grid; gap: 32px; grid-template-columns: minmax(0,.9fr) minmax(320px,1.1fr); padding: clamp(24px,4vw,42px); }
+        .pricing-card { background: #f7f9f4; }
+        .pricing-intro h2, .contact-intro h2 { font-size: clamp(1.8rem,3vw,2.45rem); letter-spacing: -.055em; line-height: 1.08; margin-bottom: 12px; }
+        .pricing-intro > p:not(.eyebrow), .contact-intro > p:not(.eyebrow) { color: var(--muted); }
+        .pricing-example { background: #eff8e9; border-left: 3px solid var(--lime-dark); border-radius: 0 8px 8px 0; margin-top: 20px; padding: 14px 16px; }
+        .pricing-example strong { display: block; }
+        .pricing-example span { color: var(--muted); font-size: .84rem; }
+        .calculator, .contact-panel { align-self: center; background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+        .calculator h3, .contact-panel h3 { font-size: 1.2rem; letter-spacing: -.03em; margin-bottom: 16px; }
+        .calculator label, .contact-panel label { display: block; font-size: .88rem; font-weight: 700; margin: 0 0 7px; }
+        .calculator select, .calculator input, .contact-panel select { background: var(--white); border: 1px solid #cfd4ce; border-radius: 7px; color: var(--ink); min-height: 47px; padding: 9px 12px; width: 100%; }
+        .calculator select { margin-bottom: 15px; }
+        .calculator input:focus, .calculator select:focus, .contact-panel select:focus { border-color: var(--lime-dark); outline: 3px solid rgba(139,228,72,.3); }
+        .estimate { background: #eff8e9; border-radius: 8px; margin-top: 17px; min-height: 106px; padding: 15px; }
+        .estimate-label { color: #43503d; font-size: .83rem; font-weight: 700; }
+        .estimate-total { display: block; font-size: 1.8rem; letter-spacing: -.04em; line-height: 1.2; margin: 3px 0; }
+        .estimate-breakdown, .calculator-note, .contact-note { color: var(--muted); font-size: .82rem; }
+        .calculator-note { margin-top: 12px; }
+        .calculator-note strong { color: var(--ink); }
+        .service-contact { color: #387719; display: inline-flex; font-size: .86rem; font-weight: 750; gap: 8px; margin-top: 14px; text-underline-offset: 3px; }
+        .service-contact:hover { color: #24510f; }
+        .service-contact svg { flex: 0 0 18px; height: 18px; width: 18px; }
+        .contact-card { background: var(--paper); }
+        .contact-points { color: var(--muted); font-size: .88rem; margin: 17px 0 0 20px; }
+        .contact-points li { margin-top: 8px; padding-left: 3px; }
+        .contact-points strong { color: var(--ink); }
+        .contact-panel select { margin-bottom: 14px; }
+        .contact-panel .button { width: 100%; }
+        .contact-note { margin-top: 12px; }
+        .disclaimer { color: #737973; font-size: .82rem; margin-top: 24px; }
+        footer { border-top: 1px solid var(--line); color: #777d77; font-size: .86rem; margin-top: 70px; padding-top: 22px; text-align: center; }
+        .official-resources { border-top: 1px solid var(--line); font-size: .82rem; margin-top: 23px; padding-top: 18px; }
+        .official-resources p + p { margin-top: 7px; }
+        .official-resources a { color: #387719; font-weight: 700; text-underline-offset: 3px; }
+        @keyframes header-arrive { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes header-glow { 0% { left: -40%; } 100% { left: 110%; } }
+        @keyframes mark-float { 0%,100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(-8deg) translateY(-3px); } }
+        @keyframes orbit-float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(4deg); } }
+        @media (max-width: 900px) { .hero-orbit { opacity: .48; right: 1%; transform: scale(.8) rotate(-24deg); } .pricing-card, .contact-card { grid-template-columns: 1fr 1fr; gap: 22px; } }
         @media (max-width: 650px) {
-            .topbar {
-                gap: 12px;
-                min-height: 66px;
-                padding: 10px 18px;
-            }
-
-            .brand {
-                font-size: 1.08rem;
-            }
-
-            .nav-links {
-                gap: 12px;
-            }
-
-            .nav-links a:not(.button) {
-                display: none;
-            }
-
-            .nav-links .button {
-                min-height: 42px;
-                padding: 0 14px;
-            }
-
-            main {
-                padding: 18px 18px 54px;
-            }
-
-            .breadcrumb {
-                margin-bottom: 18px;
-            }
-
-            .hero {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-art {
-                min-height: 440px;
-                padding: 34px 27px;
-            }
-
-            .art-copy {
-                max-width: 340px;
-            }
-
-            .coin-stack {
-                bottom: 20px;
-                right: 10%;
-            }
-
-            .section-heading {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 10px;
-                margin-top: 58px;
-            }
-
-            .support-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .pricing-card {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-card {
-                grid-template-columns: 1fr;
-            }
+            html { scroll-padding-top: 80px; }
+            .topbar { gap: 12px; min-height: 66px; padding: 10px 18px; }
+            .brand { font-size: 1.08rem; }
+            .nav-links { gap: 12px; }
+            .nav-links a:not(.button) { display: none; }
+            .nav-links .button { min-height: 41px; padding: 0 14px; }
+            main { padding: 22px 18px 54px; }
+            .home-hero { min-height: 390px; padding: 34px 26px; }
+            .hero-orbit { opacity: .2; right: -80px; top: 37%; transform: scale(.7) rotate(-24deg); }
+            .section-heading { align-items: flex-start; flex-direction: column; gap: 9px; margin-top: 58px; }
+            .pricing-card, .contact-card { grid-template-columns: 1fr; }
+            .panel-topline { gap: 12px; }
         }
-
-        @media (max-width: 420px) {
-            .services-grid {
-                gap: 10px;
-            }
-
-            .service-card {
-                min-height: 165px;
-                padding: 16px;
-            }
-
-            .hero-art {
-                min-height: 420px;
-            }
-
-            .coin-stack {
-                right: 2%;
-                transform: scale(0.72) rotate(-13deg);
-            }
-        }
-
         @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                transition-duration: 0.01ms !important;
-            }
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
         }
     </style>
 </head>
 <body>
     <header class="topbar" id="top">
-        <a class="brand" href="#top" aria-label="Clearpath Financial home">
-            <span class="brand-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M5 13.5 10 18l9-12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
-                </svg>
-            </span>
+        <a class="brand" href="#home" aria-label="Clearpath Financial home">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13.5 10 18l9-12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg></span>
             CLEARPATH
         </a>
         <nav class="nav-links" aria-label="Main navigation">
-            <a href="#services">Services</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#contact">Contact</a>
-            <a href="#credit-repair">Credit repair</a>
+            <a href="#home">Home</a><a href="#services">Services</a><a href="#pricing">Estimate</a><a href="#contact">Contact</a>
             <a class="button" href="#contact">Message us</a>
         </nav>
     </header>
-
     <main>
-        <p class="breadcrumb">Home <span aria-hidden="true">›</span> Financial solutions</p>
-
-        <section class="hero" aria-labelledby="hero-title">
-            <div class="hero-art">
-                <div class="art-copy">
-                    <p class="eyebrow">A clearer path forward</p>
-                    <h1 id="hero-title">Make room for a brighter financial future.</h1>
-                    <p>Explore practical support for debt, payments, and credit restoration.</p>
-                </div>
-                <span class="spark spark-one" aria-hidden="true">✦</span>
-                <span class="spark spark-two" aria-hidden="true">✦</span>
-                <div class="coin-stack" aria-hidden="true">
-                    <div class="coin coin-back"></div>
-                    <div class="coin">$</div>
-                    <div class="floating-card">
-                        <small>ONE STEP AT A TIME</small>
-                        <strong>Progress starts here</strong>
-                    </div>
-                </div>
+        <section class="home-hero" id="home" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">A clearer path forward</p>
+                <h1 id="hero-title">Practical support for your next financial step.</h1>
+                <p>Explore debt and payment guidance, credit services, and transfer options. Review the services we offer, then contact our team to ask about availability, eligibility, and confirmed pricing.</p>
+                <div class="hero-actions"><a class="button" href="#services">Explore services <span aria-hidden="true">&nbsp;→</span></a><a class="button-secondary" href="#contact">Talk to our team</a></div>
             </div>
-
-            <aside class="hero-details" aria-label="Service overview">
-                <p class="eyebrow">Financial support</p>
-                <h2>Solutions shaped around your next step.</h2>
-                <p>Get help navigating everyday financial obligations, with options for settlement, payment arrangements, and credit repair.</p>
-                <ul class="benefits">
-                    <li><span class="check" aria-hidden="true">✓</span><span>Support across common household and personal debts</span></li>
-                    <li><span class="check" aria-hidden="true">✓</span><span>Assistance with payment arrangements and settlements</span></li>
-                    <li><span class="check" aria-hidden="true">✓</span><span>ACH transfers and mobile deposits to US banks</span></li>
-                    <li><span class="check" aria-hidden="true">✓</span><span>Credit repair services for your individual situation</span></li>
-                </ul>
-                <a class="button" href="#contact">Ask about services</a>
-            </aside>
+            <div class="hero-orbit" aria-hidden="true"><span>$</span></div>
         </section>
 
         <section id="services" aria-labelledby="services-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Ways we can help</p>
-                    <h2 id="services-title">Financial services</h2>
+            <div class="section-heading"><div><p class="eyebrow">Browse our offerings</p><h2 id="services-title">Services, one at a time</h2></div><p>Select a service to read a little more. Contact us for details specific to your situation.</p></div>
+            <div class="service-tabs">
+                <div class="tab-list" role="tablist" aria-label="Financial services" aria-orientation="horizontal">
+                    <button class="tab-button" id="tab-credit-card" type="button" role="tab" aria-selected="true" aria-controls="panel-credit-card" tabindex="0">Credit card debts</button>
+                    <button class="tab-button" id="tab-401k" type="button" role="tab" aria-selected="false" aria-controls="panel-401k" tabindex="-1">401(k) loans</button>
+                    <button class="tab-button" id="tab-mortgage" type="button" role="tab" aria-selected="false" aria-controls="panel-mortgage" tabindex="-1">Mortgages</button>
+                    <button class="tab-button" id="tab-rent" type="button" role="tab" aria-selected="false" aria-controls="panel-rent" tabindex="-1">Rent</button>
+                    <button class="tab-button" id="tab-utilities" type="button" role="tab" aria-selected="false" aria-controls="panel-utilities" tabindex="-1">Utility bills</button>
+                    <button class="tab-button" id="tab-child-support" type="button" role="tab" aria-selected="false" aria-controls="panel-child-support" tabindex="-1">Child support</button>
+                    <button class="tab-button" id="tab-heloc" type="button" role="tab" aria-selected="false" aria-controls="panel-heloc" tabindex="-1">HELOC</button>
+                    <button class="tab-button" id="tab-vehicle" type="button" role="tab" aria-selected="false" aria-controls="panel-vehicle" tabindex="-1">Vehicle loans</button>
+                    <button class="tab-button" id="tab-ach" type="button" role="tab" aria-selected="false" aria-controls="panel-ach" tabindex="-1">ACH &amp; deposits</button>
+                    <button class="tab-button" id="tab-credit-repair" type="button" role="tab" aria-selected="false" aria-controls="panel-credit-repair" tabindex="-1">Credit repair</button>
+                    <button class="tab-button" id="tab-premium" type="button" role="tab" aria-selected="false" aria-controls="panel-premium" tabindex="-1">Premium bill-payment</button>
                 </div>
-                <p>Explore the areas where settlement support and payment guidance may be available.</p>
-            </div>
-
-            <div class="services-grid">
-                <article class="service-card">
-                    <span class="service-icon" aria-hidden="true">$</span>
-                    <h3>Credit card debts</h3>
-                    <p>Discuss available options for outstanding credit card balances and payment arrangements.</p>
-                    <a class="service-contact" data-telegram-service="Credit card debt support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.4 2.8c.9-.3 1.7.2 1.4 1.4Z"/></svg>
-                        Message us to continue
-                    </a>
-                </article>
-                <article class="service-card">
-                    <span class="service-icon" aria-hidden="true">401</span>
-                    <h3>401(k) loans</h3>
-                    <p>Discuss options for 401(k) loan payments and related obligations.</p>
-                    <a class="service-contact" data-telegram-service="401(k) loan support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.4 2.8c.9-.3 1.7.2 1.4 1.4Z"/></svg>
-                        Message us to continue
-                    </a>
-                </article>
-                <article class="service-card">
-                    <span class="service-icon" aria-hidden="true">⌂</span>
-                    <h3>Mortgages</h3>
-                    <p>Discuss mortgage payment options and possible next steps with our team.</p>
-                    <a class="service-contact" data-telegram-service="Mortgage support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.4 2.8c.9-.3 1.7.2 1.4 1.4Z"/></svg>
-                        Message us to continue
-                    </a>
-                </article>
-                <article class="service-card">
-                    <span class="service-icon" aria-hidden="true">⌂</span>
-                    <h3>Rent</h3>
-                    <p>Discuss rental payment concerns and possible next steps.</p>
-                    <a class="service-contact" data-telegram-service="Rent support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.4 2.8c.9-.3 1.7.2 1.4 1.4Z"/></svg>
-                        Message us to continue
-                    </a>
-                </article>
-                <article class="service-card">
-                    <span class="service-icon" aria-hidden="true">↯</span>
-                    <h3>Utility bills</h3>
-                    <p>Discuss payment options for electricity and water bills.</p>
-                    <a class="service-contact" data-telegram-service="Utility bill support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.4 2.8c.9-.3 1.7.2 1.4 1.4Z"/></svg>
-                        Message us to continue
-                    </a>
-                </article>
-                <article class="service-card">
-                    <span class="service-icon" aria-hidden="true">♡</span>
-                    <h3>Child support</h3>
-                    <p>Discuss questions about child support payment obligations and available information.</p>
-                    <a class="service-contact" data-telegram-service="Child support payment assistance" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.4 2.8c.9-.3 1.7.2 1.4 1.4Z"/></svg>
-                        Message us to continue
-                    </a>
-                </article>
-                <article class="service-card">
-                    <span class="service-icon" aria-hidden="true">↗</span>
-                    <h3>HELOC</h3>
-                    <p>Discuss payment options for a Home Equity Line of Credit.</p>
-                    <a class="service-contact" data-telegram-service="HELOC support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.4 2.8c.9-.3 1.7.2 1.4 1.4Z"/></svg>
-                        Message us to continue
-                    </a>
-                </article>
-                <article class="service-card">
-                    <span class="service-icon" aria-hidden="true">↗</span>
-                    <h3>Vehicle loans</h3>
-                    <p>Discuss vehicle loan payment concerns and possible next steps.</p>
-                    <a class="service-contact" data-telegram-service="Vehicle loan support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.4 2.8c.9-.3 1.7.2 1.4 1.4Z"/></svg>
-                        Message us to continue
-                    </a>
-                </article>
+                <article class="service-panel" id="panel-credit-card" role="tabpanel" aria-labelledby="tab-credit-card" tabindex="0"><div class="panel-topline"><div><p class="eyebrow">Debt support</p><h3>Credit card debts</h3></div><span class="service-icon" aria-hidden="true">$</span></div><p>Discuss available options for outstanding credit card balances and payment arrangements. Any options depend on your circumstances and creditor terms.</p><p class="service-caveat">We do not guarantee settlement, debt cancellation, creditor acceptance, or savings.</p><a class="service-contact" data-telegram-service="Credit card debt support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us about this service <span aria-hidden="true">→</span></a></article>
+                <article class="service-panel" id="panel-401k" role="tabpanel" aria-labelledby="tab-401k" tabindex="0" hidden><div class="panel-topline"><div><p class="eyebrow">Debt support</p><h3>401(k) loans</h3></div><span class="service-icon" aria-hidden="true">401</span></div><p>Discuss questions about 401(k) loan payments and related obligations with our team. Consider contacting your plan administrator about plan-specific terms.</p><p class="service-caveat">We do not provide tax or investment advice, and options depend on your plan and individual situation.</p><a class="service-contact" data-telegram-service="401(k) loan support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us about this service <span aria-hidden="true">→</span></a></article>
+                <article class="service-panel" id="panel-mortgage" role="tabpanel" aria-labelledby="tab-mortgage" tabindex="0" hidden><div class="panel-topline"><div><p class="eyebrow">Payment guidance</p><h3>Mortgages</h3></div><span class="service-icon" aria-hidden="true">⌂</span></div><p>Discuss mortgage payment concerns and possible next steps. For urgent hardship or foreclosure matters, contact your mortgage servicer and a qualified housing counselor promptly.</p><p class="service-caveat">No change to your loan terms or creditor outcome is promised.</p><a class="service-contact" data-telegram-service="Mortgage support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us about this service <span aria-hidden="true">→</span></a></article>
+                <article class="service-panel" id="panel-rent" role="tabpanel" aria-labelledby="tab-rent" tabindex="0" hidden><div class="panel-topline"><div><p class="eyebrow">Payment guidance</p><h3>Rent</h3></div><span class="service-icon" aria-hidden="true">⌂</span></div><p>Discuss rental payment concerns and possible next steps. If you have an urgent housing or eviction concern, seek local tenant or legal aid resources.</p><p class="service-caveat">Availability and outcomes depend on your circumstances and any agreements with your landlord.</p><a class="service-contact" data-telegram-service="Rent support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us about this service <span aria-hidden="true">→</span></a></article>
+                <article class="service-panel" id="panel-utilities" role="tabpanel" aria-labelledby="tab-utilities" tabindex="0" hidden><div class="panel-topline"><div><p class="eyebrow">Payment guidance</p><h3>Utility bills</h3></div><span class="service-icon" aria-hidden="true">↯</span></div><p>Discuss payment concerns for electricity, water, and other household utilities. Ask your provider directly about assistance programs and deadlines.</p><p class="service-caveat">We do not pay bills on your behalf or guarantee that a utility provider will change its terms.</p><a class="service-contact" data-telegram-service="Utility bill support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us about this service <span aria-hidden="true">→</span></a></article>
+                <article class="service-panel" id="panel-child-support" role="tabpanel" aria-labelledby="tab-child-support" tabindex="0" hidden><div class="panel-topline"><div><p class="eyebrow">Payment information</p><h3>Child support</h3></div><span class="service-icon" aria-hidden="true">♡</span></div><p>Discuss general questions about child support payment obligations and where to find information. For case-specific guidance, contact your state or local child support agency or a qualified attorney.</p><p class="service-caveat">We cannot change court orders or provide legal advice.</p><a class="service-contact" data-telegram-service="Child support payment assistance" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us about this service <span aria-hidden="true">→</span></a></article>
+                <article class="service-panel" id="panel-heloc" role="tabpanel" aria-labelledby="tab-heloc" tabindex="0" hidden><div class="panel-topline"><div><p class="eyebrow">Debt support</p><h3>Home Equity Line of Credit (HELOC)</h3></div><span class="service-icon" aria-hidden="true">↗</span></div><p>Discuss payment options and questions related to a Home Equity Line of Credit. Contact your lender for account-specific rates, terms, and payment information.</p><p class="service-caveat">Your home may be at risk if you do not meet the obligations of a home-secured loan.</p><a class="service-contact" data-telegram-service="HELOC support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us about this service <span aria-hidden="true">→</span></a></article>
+                <article class="service-panel" id="panel-vehicle" role="tabpanel" aria-labelledby="tab-vehicle" tabindex="0" hidden><div class="panel-topline"><div><p class="eyebrow">Debt support</p><h3>Vehicle loans</h3></div><span class="service-icon" aria-hidden="true">↗</span></div><p>Discuss vehicle loan payment concerns and possible next steps. Your lender can confirm account details, deadlines, and any available hardship options.</p><p class="service-caveat">No loan modification, settlement, or other lender outcome is guaranteed.</p><a class="service-contact" data-telegram-service="Vehicle loan support" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us about this service <span aria-hidden="true">→</span></a></article>
+                <article class="service-panel" id="panel-ach" role="tabpanel" aria-labelledby="tab-ach" tabindex="0" hidden><div class="panel-topline"><div><p class="eyebrow">Transfers and deposits</p><h3>ACH transfers &amp; mobile deposits</h3></div><span class="service-icon" aria-hidden="true">⇄</span></div><p>Ask our team about availability, eligibility, and fees for ACH transfers or mobile deposits to eligible US banks. Confirm all terms before using a service.</p><p class="service-caveat">Never share bank passwords, verification codes, or account details in Telegram.</p><a class="service-contact" data-telegram-service="ACH transfers and mobile deposits" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us about this service <span aria-hidden="true">→</span></a></article>
+                <article class="service-panel" id="panel-credit-repair" role="tabpanel" aria-labelledby="tab-credit-repair" tabindex="0" hidden><div class="panel-topline"><div><p class="eyebrow">Credit services</p><h3>Credit repair</h3></div><span class="service-icon" aria-hidden="true">✓</span></div><p>Discuss credit-report questions and possible next steps. You have the right to dispute inaccurate information on your credit reports yourself, without charge.</p><p class="service-caveat">No score increase or particular result is promised. Ask for written details of services, fees, and cancellation terms.</p><a class="service-contact" data-telegram-service="Credit repair" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us about this service <span aria-hidden="true">→</span></a></article>
+                <article class="service-panel" id="panel-premium" role="tabpanel" aria-labelledby="tab-premium" tabindex="0" hidden><div class="panel-topline"><div><p class="eyebrow">Bill-payment service</p><h3>One-month premium bill-payment service</h3></div><span class="service-icon" aria-hidden="true">★</span></div><p>Ask our team about the one-month premium bill-payment service, including what is included, eligibility requirements, fees, and how the service works.</p><p class="service-caveat">Get the full terms in writing before agreeing. This website does not collect payments or pay bills.</p><a class="service-contact" data-telegram-service="One-month premium bill-payment service" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us about this service <span aria-hidden="true">→</span></a></article>
             </div>
         </section>
 
         <section id="pricing" aria-labelledby="pricing-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Clear pricing</p>
-                    <h2 id="pricing-title">Estimate your payment</h2>
-                </div>
-                <p>Enter a balance to see an estimate based on the selected service.</p>
-            </div>
-
+            <div class="section-heading"><div><p class="eyebrow">Plan with clarity</p><h2 id="pricing-title">Estimate a payment</h2></div><p>Use this calculator for a simple estimate. It is not a quote, settlement offer, or creditor-approved amount.</p></div>
             <div class="pricing-card">
-                <div class="pricing-intro">
-                    <p class="eyebrow">How pricing works</p>
-                    <h2>One simple estimate across every service.</h2>
-                    <p>Enter the final amount quoted by your creditor or service provider. The estimate shows 30% of that amount as a proposed client payment.</p>
-                    <div class="pricing-example">
-                        <strong>$1,000 quoted amount → $300 estimated client payment</strong>
-                        <span>The estimate is calculated the same way for every service.</span>
-                    </div>
-                </div>
-
+                <div class="pricing-intro"><p class="eyebrow">Estimate only</p><h2>See 30% of a quoted amount.</h2><p>Enter an amount to view a mathematical estimate. Confirm any actual service fees and creditor terms in writing before you make a decision.</p><div class="pricing-example"><strong>$1,000 quoted amount → $300 estimate</strong><span>This calculation does not predict creditor acceptance or savings.</span></div></div>
                 <form class="calculator" id="pricing-calculator">
-                    <h3>Estimate your payment</h3>
+                    <h3>Payment estimator</h3>
                     <label for="debt-type">Select a service</label>
                     <select id="debt-type" name="debtType" required>
-                        <option value="">Choose a service</option>
-                        <option value="credit-card">Credit card debts</option>
-                        <option value="401k">401(k) loans</option>
-                        <option value="mortgage">Mortgages</option>
-                        <option value="rent">Rent</option>
-                        <option value="utilities">Utility bills</option>
-                        <option value="child-support">Child support</option>
-                        <option value="heloc">HELOC</option>
-                        <option value="vehicle">Vehicle loans</option>
-                        <option value="ach">ACH transfers and mobile deposits</option>
-                        <option value="credit-repair">Credit repair</option>
-                        <option value="premium">One-month premium bill-payment service</option>
+                        <option value="">Choose a service</option><option value="credit-card">Credit card debts</option><option value="401k">401(k) loans</option><option value="mortgage">Mortgages</option><option value="rent">Rent</option><option value="utilities">Utility bills</option><option value="child-support">Child support</option><option value="heloc">HELOC</option><option value="vehicle">Vehicle loans</option><option value="ach">ACH transfers and mobile deposits</option><option value="credit-repair">Credit repair</option><option value="premium">One-month premium bill-payment service</option>
                     </select>
-
                     <label for="debt-balance">Quoted amount (USD)</label>
                     <input id="debt-balance" name="balance" type="number" min="0.01" max="1000000000" step="0.01" inputmode="decimal" placeholder="e.g. 1,000" required>
-
-                    <div class="estimate" aria-live="polite" aria-atomic="true">
-                        <span class="estimate-label">Estimated client payment (30%)</span>
-                        <output class="estimate-total" id="estimate-total" for="debt-type debt-balance">—</output>
-                        <span class="estimate-breakdown" id="estimate-breakdown">Choose a service and enter the quoted amount.</span>
-                    </div>
-                    <p class="calculator-note"><strong>Estimate only.</strong> The 30% calculation is not a creditor-approved settlement, a promise that a creditor will accept less, or a guarantee of savings. Get written terms from the creditor and confirm the service with our team before paying anyone. This site does not collect payments or pay bills.</p>
-                    <a class="service-contact" id="calculator-telegram-link" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.6c-1.1-.3-1.1-1.1.2-1.6L20.4 2.8c.9-.3 1.7.2 1.4 1.4Z"/></svg>
-                        Message admin to continue
-                    </a>
+                    <div class="estimate" aria-live="polite" aria-atomic="true"><span class="estimate-label">Estimated amount (30%)</span><output class="estimate-total" id="estimate-total" for="debt-type debt-balance">—</output><span class="estimate-breakdown" id="estimate-breakdown">Choose a service and enter an amount.</span></div>
+                    <p class="calculator-note"><strong>Estimate only.</strong> This calculation is not a creditor-approved settlement, a promise that a creditor will accept less, or a guarantee of savings. Get written terms from the creditor and confirm service details before paying anyone. This site does not collect payments or pay bills.</p>
+                    <a class="service-contact" id="calculator-telegram-link" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Ask about this service <span aria-hidden="true">→</span></a>
                 </form>
             </div>
         </section>
 
         <section id="contact" aria-labelledby="contact-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Talk to our team</p>
-                    <h2 id="contact-title">Get started on Telegram</h2>
-                </div>
-                <p>No account or online payment is required. Choose a service and message our admin directly.</p>
-            </div>
-
+            <div class="section-heading"><div><p class="eyebrow">Get in touch</p><h2 id="contact-title">Talk with our team</h2></div><p>Choose a topic and continue to Telegram to review and send a message yourself.</p></div>
             <div class="contact-card">
-                <div class="contact-intro">
-                    <p class="eyebrow">Personal assistance</p>
-                    <h2>Let’s discuss the right next step.</h2>
-                    <p>Tell us which service you’re interested in and our team can follow up with details, eligibility, and confirmed pricing.</p>
-                    <ul class="contact-points">
-                        <li><strong>Choose a service</strong> to add it to your message.</li>
-                        <li><strong>Review your message</strong> in Telegram before sending.</li>
-                        <li><strong>Keep private details private</strong>—don’t include account numbers, passwords, or financial documents in chat.</li>
-                    </ul>
-                </div>
-
-                <div class="contact-panel">
-                    <h3>Choose a service</h3>
-                    <label for="contact-service">I’m interested in</label>
-                    <select id="contact-service" name="service">
-                        <option value="">General inquiry</option>
-                        <option value="Credit card debt support">Credit card debt support</option>
-                        <option value="401(k) loan support">401(k) loan support</option>
-                        <option value="Mortgage support">Mortgage support</option>
-                        <option value="Rent support">Rent support</option>
-                        <option value="Utility bill support">Utility bill support</option>
-                        <option value="Child support">Child support</option>
-                        <option value="HELOC support">HELOC support</option>
-                        <option value="Vehicle loan support">Vehicle loan support</option>
-                        <option value="ACH transfers and mobile deposits">ACH transfers and mobile deposits</option>
-                        <option value="Credit repair">Credit repair</option>
-                        <option value="One-month premium bill-payment service">One-month premium bill-payment service</option>
-                    </select>
-                    <a class="button" id="telegram-link" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Continue to Telegram <span aria-hidden="true">→</span></a>
-                    <p class="contact-note" id="contact-note">Telegram will open so you can review and send your message. This website does not create accounts, collect payments, or send messages automatically.</p>
-                </div>
+                <div class="contact-intro"><p class="eyebrow">Personal assistance</p><h2>Let’s discuss your next step.</h2><p>Ask about service details, eligibility, and confirmed pricing. Please keep sensitive financial information out of chat.</p><ul class="contact-points"><li><strong>Choose a service</strong> to add it to your message.</li><li><strong>Review the message</strong> before sending it in Telegram.</li><li><strong>Protect your information</strong>—never send account numbers, passwords, or financial documents in chat.</li></ul></div>
+                <div class="contact-panel"><h3>Start a conversation</h3><label for="contact-service">I’m interested in</label><select id="contact-service" name="service"><option value="">General inquiry</option><option value="Credit card debt support">Credit card debt support</option><option value="401(k) loan support">401(k) loan support</option><option value="Mortgage support">Mortgage support</option><option value="Rent support">Rent support</option><option value="Utility bill support">Utility bill support</option><option value="Child support payment assistance">Child support</option><option value="HELOC support">HELOC support</option><option value="Vehicle loan support">Vehicle loan support</option><option value="ACH transfers and mobile deposits">ACH transfers and mobile deposits</option><option value="Credit repair">Credit repair</option><option value="One-month premium bill-payment service">One-month premium bill-payment service</option></select><a class="button" id="telegram-link" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Continue to Telegram <span aria-hidden="true">&nbsp;→</span></a><p class="contact-note">Telegram will open so you can review and send your message. This website does not create accounts, collect payments, or send messages automatically.</p></div>
             </div>
         </section>
 
-        <section class="support-grid" aria-label="Additional services">
-            <article class="support-card ach-card">
-                <p class="eyebrow">Transfers and deposits</p>
-                <h2>ACH transfers &amp; mobile deposits</h2>
-                <p>Ask our team about availability, eligibility, and fees for ACH transfers or mobile deposits to eligible US banks. Never share bank passwords or account details in Telegram.</p>
-                <a class="text-link" data-telegram-service="ACH transfers and mobile deposits" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us to continue about transfers</a>
-            </article>
-            <article class="support-card credit-card" id="credit-repair">
-                <p class="eyebrow">Credit restoration</p>
-                <h2>Credit repair services</h2>
-                <p>Discuss your credit-report questions and possible next steps with our team. Timing and outcomes depend on your individual situation; no score increase or result is promised.</p>
-                <a class="text-link" data-telegram-service="Credit repair" href="https://t.me/sentrixcybersec" target="_blank" rel="noopener noreferrer">Message us to continue about credit repair <span aria-hidden="true">→</span></a>
-            </article>
-        </section>
         <p class="disclaimer">Service availability, timing, and results vary based on individual circumstances. No settlement, debt cancellation, credit-score improvement, or creditor acceptance is guaranteed. This website is not a government agency and does not provide legal, tax, or financial advice.</p>
-
-        <footer>
-            <p>&copy; 2026 Clearpath Financial. All rights reserved.</p>
-            <div class="official-resources">
-                <p>External government resources: <a href="https://www.irs.gov/" target="_blank" rel="noopener noreferrer">IRS.gov</a> · <a href="https://trumpaccounts.gov/" target="_blank" rel="noopener noreferrer">TrumpAccounts.gov</a></p>
-                <p>These independent links are provided for reference only. This business is not affiliated with or endorsed by the IRS, the U.S. government, or the Trump Accounts program; these sites do not establish rules for this service.</p>
-            </div>
-        </footer>
+        <footer><p>&copy; 2026 Clearpath Financial. All rights reserved.</p><div class="official-resources"><p>Independent government resources: <a href="https://www.irs.gov/" target="_blank" rel="noopener noreferrer">IRS.gov</a> · <a href="https://consumer.ftc.gov/" target="_blank" rel="noopener noreferrer">FTC Consumer Advice</a></p><p>These links are provided for reference only. This business is not affiliated with or endorsed by the U.S. government.</p></div></footer>
     </main>
     <script>
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+        function activateTab(tab, moveFocus = false) {
+            tabs.forEach((item) => {
+                const selected = item === tab;
+                item.setAttribute("aria-selected", String(selected));
+                item.tabIndex = selected ? 0 : -1;
+                document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+            });
+            if (moveFocus) tab.focus();
+        }
+        tabs.forEach((tab, index) => {
+            tab.addEventListener("click", () => activateTab(tab));
+            tab.addEventListener("keydown", (event) => {
+                let nextIndex = index;
+                if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+                else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+                else if (event.key === "Home") nextIndex = 0;
+                else if (event.key === "End") nextIndex = tabs.length - 1;
+                else return;
+                event.preventDefault();
+                activateTab(tabs[nextIndex], true);
+            });
+        });
+
         const debtType = document.getElementById("debt-type");
         const debtBalance = document.getElementById("debt-balance");
         const estimateTotal = document.getElementById("estimate-total");
         const estimateBreakdown = document.getElementById("estimate-breakdown");
-        const currency = new Intl.NumberFormat("en-US", {
-            style: "currency",
-            currency: "USD"
-        });
-
+        const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
         function updateEstimate() {
             const balance = Number(debtBalance.value);
             const type = debtType.value;
-
             if (!type || !Number.isFinite(balance) || balance <= 0) {
                 estimateTotal.textContent = "—";
-                estimateBreakdown.textContent = "Choose a service and enter the quoted amount.";
+                estimateBreakdown.textContent = "Choose a service and enter an amount.";
                 return;
             }
-
             if (balance > 1000000000) {
                 estimateTotal.textContent = "—";
-                estimateBreakdown.textContent = "Enter a quoted amount of $1 billion or less.";
+                estimateBreakdown.textContent = "Enter an amount of $1 billion or less.";
                 return;
             }
-
-            const estimatedPayment = balance * 0.3;
-            estimateTotal.textContent = currency.format(estimatedPayment);
-            estimateBreakdown.textContent = `30% of the ${currency.format(balance)} quoted amount for the selected service.`;
+            estimateTotal.textContent = currency.format(balance * 0.3);
+            estimateBreakdown.textContent = `30% of the ${currency.format(balance)} amount for the selected service.`;
         }
-
         debtType.addEventListener("change", updateEstimate);
         debtBalance.addEventListener("input", updateEstimate);
-        document.getElementById("pricing-calculator").addEventListener("submit", (event) => {
-            event.preventDefault();
-        });
+        document.getElementById("pricing-calculator").addEventListener("submit", (event) => event.preventDefault());
 
         const contactService = document.getElementById("contact-service");
         const telegramLink = document.getElementById("telegram-link");
         const calculatorTelegramLink = document.getElementById("calculator-telegram-link");
-        const telegramServiceLinks = document.querySelectorAll("[data-telegram-service]");
         const calculatorServiceNames = {
-            "credit-card": "Credit card debt support",
-            "401k": "401(k) loan support",
-            mortgage: "Mortgage support",
-            rent: "Rent support",
-            utilities: "Utility bill support",
-            "child-support": "Child support payment assistance",
-            heloc: "HELOC support",
-            vehicle: "Vehicle loan support",
-            ach: "ACH transfers and mobile deposits",
-            "credit-repair": "Credit repair",
-            premium: "One-month premium bill-payment service"
+            "credit-card": "Credit card debt support", "401k": "401(k) loan support", mortgage: "Mortgage support",
+            rent: "Rent support", utilities: "Utility bill support", "child-support": "Child support payment assistance",
+            heloc: "HELOC support", vehicle: "Vehicle loan support", ach: "ACH transfers and mobile deposits",
+            "credit-repair": "Credit repair", premium: "One-month premium bill-payment service"
         };
-
         function createTelegramUrl(service) {
             const message = service
                 ? `Hello, I am interested in ${service}. Please share more information and confirm eligibility and pricing.`
                 : "Hello, I would like to learn more about your financial services.";
             return `https://t.me/sentrixcybersec?text=${encodeURIComponent(message)}`;
         }
-
-        function updateContactTelegramLink() {
-            telegramLink.href = createTelegramUrl(contactService.value);
-        }
-
-        function updateCalculatorTelegramLink() {
-            calculatorTelegramLink.href = createTelegramUrl(calculatorServiceNames[debtType.value] || "");
-        }
-
-        telegramServiceLinks.forEach((link) => {
+        function updateContactTelegramLink() { telegramLink.href = createTelegramUrl(contactService.value); }
+        function updateCalculatorTelegramLink() { calculatorTelegramLink.href = createTelegramUrl(calculatorServiceNames[debtType.value] || ""); }
+        document.querySelectorAll("[data-telegram-service]").forEach((link) => {
             link.href = createTelegramUrl(link.dataset.telegramService);
         });
         contactService.addEventListener("change", updateContactTelegramLink);
